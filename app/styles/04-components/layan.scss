@@ -1,0 +1,175 @@
+/*
+ * Layan identity layer.
+ * Every look the merchant can switch in the dashboard (radius, buttons, cards,
+ * surface tone, hover zoom, announcement bar) is a class on `.app-inner`
+ * set in ThemeLayout, and only changes the custom properties / rules below.
+ */
+
+.app-inner {
+  --layan-radius: 16px;
+  --layan-btn-radius: 9999px;
+  --layan-surface: #ffffff;
+  --s-radius: var(--layan-radius);
+  background-color: var(--layan-surface);
+}
+
+/* Corners */
+.layan-radius--soft { --layan-radius: 16px; }
+.layan-radius--round { --layan-radius: 28px; }
+.layan-radius--sharp { --layan-radius: 4px; }
+
+/* Buttons */
+.layan-btn--pill { --layan-btn-radius: 9999px; }
+.layan-btn--rounded { --layan-btn-radius: var(--layan-radius); }
+.layan-btn--square { --layan-btn-radius: 2px; }
+
+.app-inner {
+  .btn,
+  .s-button-element,
+  .s-add-product-button-main,
+  .layan-hero__btn,
+  salla-button .s-button-element {
+    border-radius: var(--layan-btn-radius);
+  }
+}
+
+/* Surface tone */
+.layan-tone--white { --layan-surface: #ffffff; }
+.layan-tone--warm { --layan-surface: #fbf7f1; }
+.layan-tone--cool { --layan-surface: #f3f6fb; }
+
+/* Product cards */
+.app-inner {
+  .s-product-card-entry {
+    border-radius: var(--layan-radius);
+    background-color: #fff;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .s-product-card-image,
+  .s-product-card-image img {
+    border-radius: var(--layan-radius) var(--layan-radius) 0 0;
+  }
+}
+.layan-card--shadow .s-product-card-entry {
+  box-shadow: 0 6px 24px rgba(28, 18, 64, 0.07);
+  border: 0;
+}
+.layan-card--border .s-product-card-entry {
+  box-shadow: none;
+  border: 1px solid rgba(28, 18, 64, 0.1);
+}
+.layan-card--flat .s-product-card-entry {
+  box-shadow: none;
+  border: 0;
+  background-color: transparent;
+}
+
+/* Hover zoom on product images */
+.layan-hover-zoom .s-product-card-image {
+  overflow: hidden;
+  img {
+    transition: transform 0.5s ease;
+  }
+}
+@media (hover: hover) {
+  .layan-hover-zoom .s-product-card-entry:hover .s-product-card-image img {
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layan-hover-zoom .s-product-card-image img {
+    transition: none;
+  }
+  .layan-hover-zoom .s-product-card-entry:hover .s-product-card-image img {
+    transform: none;
+  }
+}
+
+/* Announcement bar */
+.layan-announce {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 16px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.5;
+
+  &__text--link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Hero block */
+.layan-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #2b2350;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  padding: 48px 0;
+
+  &--sm { min-height: 280px; }
+  &--md { min-height: 420px; }
+  &--lg { min-height: 560px; }
+
+  &--boxed {
+    border-radius: calc(var(--layan-radius) + 8px);
+    margin-top: 16px;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &--start .layan-hero__content { align-items: flex-start; text-align: start; }
+  &--center .layan-hero__content { align-items: center; text-align: center; }
+  &--end .layan-hero__content { align-items: flex-end; text-align: end; }
+
+  &__title {
+    font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.25;
+    max-width: 18ch;
+  }
+
+  &__desc {
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    line-height: 1.8;
+    max-width: 46ch;
+    opacity: 0.92;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    padding: 13px 32px;
+    background: #fff;
+    color: #1c1240;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+  }
+}
